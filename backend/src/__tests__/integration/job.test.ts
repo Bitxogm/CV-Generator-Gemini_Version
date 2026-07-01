@@ -82,5 +82,31 @@ describe('Job Endpoints Integration Tests', () => {
 
       expect(response.status).toBe(401);
     });
+
+    it('debe retornar 400 con URL local/loopback (SSRF)', async () => {
+      const response = await request(app)
+        .post('/api/jobs/extract-from-url')
+        .set('Authorization', `Bearer ${authToken}`)
+        .send({
+          url: 'http://127.0.0.1:3000/info',
+        });
+
+      expect(response.status).toBe(400);
+      expect(response.body.success).toBe(false);
+      expect(response.body.error.message).toContain('privada o reservada');
+    });
+
+    it('debe retornar 400 con protocolo no permitido', async () => {
+      const response = await request(app)
+        .post('/api/jobs/extract-from-url')
+        .set('Authorization', `Bearer ${authToken}`)
+        .send({
+          url: 'file:///etc/passwd',
+        });
+
+      expect(response.status).toBe(400);
+      expect(response.body.success).toBe(false);
+      expect(response.body.error.message).toContain('protocolos HTTP y HTTPS');
+    });
   });
 });

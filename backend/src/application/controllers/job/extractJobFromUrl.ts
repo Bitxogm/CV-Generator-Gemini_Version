@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { JobScraperService } from '../../../infrastructure/services/JobScraperService';
 import { BadRequestError } from '../../../domain/errors/AppError';
 import { asyncHandler } from '../../utils/asyncHandler';
+import { validateSafeUrl } from '../../utils/urlValidator';
 
 const jobScraperService = new JobScraperService();
 
@@ -13,9 +14,9 @@ export const extractJobFromUrl = asyncHandler(async (req: Request, res: Response
   }
 
   try {
-    new URL(url);
-  } catch {
-    throw new BadRequestError('URL inválida');
+    await validateSafeUrl(url);
+  } catch (error) {
+    throw new BadRequestError(error instanceof Error ? error.message : 'URL inválida');
   }
 
   if (url.includes('linkedin.com')) {
@@ -29,3 +30,4 @@ export const extractJobFromUrl = asyncHandler(async (req: Request, res: Response
     throw new BadRequestError(error instanceof Error ? error.message : 'No se pudo extraer la oferta de esa URL');
   }
 });
+
