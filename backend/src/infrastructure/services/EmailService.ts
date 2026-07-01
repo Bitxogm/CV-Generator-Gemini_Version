@@ -15,6 +15,19 @@ export class EmailService {
     sgMail.setApiKey(apiKey);
   }
 
+  private escapeHtml(text: string): string {
+    return text.replace(/[&<>"']/g, (match) => {
+      switch (match) {
+        case "&": return "&amp;";
+        case "<": return "&lt;";
+        case ">": return "&gt;";
+        case '"': return "&quot;";
+        case "'": return "&#039;";
+        default: return match;
+      }
+    });
+  }
+
   async sendEmail({ to, subject, html }: EmailOptions): Promise<void> {
     try {
       await sgMail.send({
@@ -72,8 +85,9 @@ export class EmailService {
   }
 
   async sendWelcomeEmail(to: string, username: string): Promise<void> {
+    const escapedUsername = this.escapeHtml(username);
     const bodyHtml = `
-      <p>Hola <strong>${username}</strong>,</p>
+      <p>Hola <strong>${escapedUsername}</strong>,</p>
       <p>¡Gracias por registrarte en TalentHub!</p>
       <p>Con TalentHub podrás:</p>
       <ul>
@@ -91,11 +105,13 @@ export class EmailService {
   }
 
   async sendCVCreatedEmail(to: string, username: string, cvTitle: string): Promise<void> {
+    const escapedUsername = this.escapeHtml(username);
+    const escapedCvTitle = this.escapeHtml(cvTitle);
     const bodyHtml = `
-      <p>Hola <strong>${username}</strong>,</p>
+      <p>Hola <strong>${escapedUsername}</strong>,</p>
       <p>Tu CV ha sido guardado exitosamente en TalentHub.</p>
       <div class="cv-box">
-        <h3>📄 ${cvTitle}</h3>
+        <h3>📄 ${escapedCvTitle}</h3>
         <p>Guardado: ${new Date().toLocaleDateString("es-ES", {
           day: "numeric",
           month: "long",
@@ -114,8 +130,9 @@ export class EmailService {
   }
 
   async sendAccountDeletedEmail(to: string, username: string): Promise<void> {
+    const escapedUsername = this.escapeHtml(username);
     const bodyHtml = `
-      <p>Hola <strong>${username}</strong>,</p>
+      <p>Hola <strong>${escapedUsername}</strong>,</p>
       <p>Tu cuenta de TalentHub ha sido eliminada correctamente.</p>
       <p>Todos tus datos han sido borrados de manera permanente.</p>
       <p>Lamentamos verte partir. Si cambias de opinión, siempre serás bienvenido de nuevo.</p>
@@ -130,6 +147,8 @@ export class EmailService {
 
   async sendCVUpdateReminder(to: string, userName: string, cvTitle: string): Promise<void> {
     const frontendUrl = process.env.FRONTEND_URL || "https://talent.bitxodev.com";
+    const escapedUsername = this.escapeHtml(userName);
+    const escapedCvTitle = this.escapeHtml(cvTitle);
 
     const html = `
       <!DOCTYPE html>
@@ -143,9 +162,9 @@ export class EmailService {
         </div>
 
         <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px;">
-          <p style="font-size: 16px;">Hola <strong>${userName}</strong>,</p>
+          <p style="font-size: 16px;">Hola <strong>${escapedUsername}</strong>,</p>
 
-          <p>Han pasado 90 días desde la última actualización de tu CV <strong>"${cvTitle}"</strong>.</p>
+          <p>Han pasado 90 días desde la última actualización de tu CV <strong>"${escapedCvTitle}"</strong>.</p>
 
           <p>💡 <strong>¿Por qué es importante actualizarlo?</strong></p>
           <ul style="line-height: 1.8;">
