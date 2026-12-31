@@ -10,6 +10,7 @@ import {
   generateCoverLetter,
 } from '../controllers/cv';
 import { authMiddleware } from '../middlewares/authMiddleware';
+import { strictLimiter, validateUUIDParam } from '../middlewares';
 
 const router: IRouter = Router();
 
@@ -18,13 +19,13 @@ router.use(authMiddleware);
 // CRUD
 router.post('/', createCV);
 router.get('/', getMyCVs);
-router.get('/:id', getById);
-router.put('/:id', updateCV);
-router.delete('/:id', deleteCV);
+router.get('/:id', validateUUIDParam(), getById);
+router.put('/:id', validateUUIDParam(), updateCV);
+router.delete('/:id', validateUUIDParam(), deleteCV);
 
 // Operaciones IA
-router.post('/:id/adapt', adaptToJobOffer);
-router.post('/:id/suggestions', generateSuggestions);
-router.post('/:id/cover-letter', generateCoverLetter);
+router.post('/:id/adapt', validateUUIDParam(), strictLimiter, adaptToJobOffer);
+router.post('/:id/suggestions', validateUUIDParam(), strictLimiter, generateSuggestions);
+router.post('/:id/cover-letter', validateUUIDParam(), strictLimiter, generateCoverLetter);
 
 export default router;

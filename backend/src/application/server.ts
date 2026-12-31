@@ -11,12 +11,15 @@ import cvRoutes from "./routes/cv.routes";
 import jobRoutes from "./routes/job.routes";
 
 // Middlewares
-import { errorHandler, notFoundHandler } from "./middlewares";
+import { errorHandler, notFoundHandler, generalLimiter } from "./middlewares";
 
 // Cargar variables de entorno
 dotenv.config();
 
 const app: Application = express();
+
+// Trust proxy settings for Nginx Reverse Proxy
+app.set('trust proxy', 1);
 
 // ============================================
 // MIDDLEWARES GLOBALES
@@ -29,6 +32,9 @@ app.use(cors({
 }));
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
+
+// Apply rate limiting to all api endpoints
+app.use("/api", generalLimiter);
 
 if (process.env.NODE_ENV === "development") {
   app.use(morgan("dev"));
