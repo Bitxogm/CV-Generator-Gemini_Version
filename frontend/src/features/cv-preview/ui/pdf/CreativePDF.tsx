@@ -295,59 +295,22 @@ export function CreativePDF({ data, language = 'es' }: CreativePDFProps) {
             </View>
           )}
 
-          {/* Experience */}
-          {data.experience.length > 0 && (
+          {/* Projects */}
+          {data.projects && data.projects.length > 0 && (
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{t.experience}</Text>
-              <View style={styles.experienceTimeline}>
-                {data.experience.map((exp, index) => (
-                  <View key={index} style={styles.experienceItem}>
-                    <View style={styles.experienceBox}>
-                      <Text style={styles.jobTitle}>{exp.position}</Text>
-                      <Text style={styles.company}>{exp.company} • {exp.location}</Text>
-                      <Text style={styles.dateBox}>
-                        {exp.startDate} - {exp.current ? t.present : exp.endDate}
-                      </Text>
-                      {exp.description.split('\n').map((line, lineIndex) => {
-                        const trimmedLine = line.trim();
-                        if (!trimmedLine) return null;
-
-                        // Bullet items
-                        if (trimmedLine.startsWith('•')) {
-                          return <Text key={lineIndex} style={styles.bulletItem}>{trimmedLine}</Text>;
-                        }
-
-                        // Bullet header (ends with ":")
-                        if (trimmedLine.endsWith(':')) {
-                          return <Text key={lineIndex} style={styles.summaryBulletHeader}>{trimmedLine}</Text>;
-                        }
-
-                        // Regular text
-                        return <Text key={lineIndex} style={styles.description}>{trimmedLine}</Text>;
-                      })}
-                    </View>
+              <Text style={styles.sectionTitle}>{t.projects}</Text>
+              {data.projects.map((project, index) => (
+                <View key={index} style={styles.projectBox}>
+                  <Text style={styles.projectName}>{project.name}</Text>
+                  <Text style={styles.description}>{project.description}</Text>
+                  <View style={styles.projectTechRow}>
+                    {project.technologies.map((tech, i) => (
+                      <Text key={i} style={styles.techPill}>{tech}</Text>
+                    ))}
                   </View>
-                ))}
-              </View>
-            </View>
-          )}
-
-          {/* Education */}
-          {data.education.length > 0 && (
-            <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{t.education}</Text>
-              <View style={styles.educationGrid}>
-                {data.education.map((edu, index) => (
-                  <View key={index} style={styles.educationBox}>
-                    <Text style={styles.degree}>{edu.degree}</Text>
-                    <Text style={styles.institution}>{edu.institution} • {edu.field}</Text>
-                    <Text style={styles.educationDate}>
-                      {edu.startDate} - {edu.current ? t.present : edu.endDate}
-                      {edu.gpa && ` • ${t.gpa}: ${edu.gpa}`}
-                    </Text>
-                  </View>
-                ))}
-              </View>
+                  {project.link && <Text style={styles.projectLink}>{project.link}</Text>}
+                </View>
+              ))}
             </View>
           )}
 
@@ -375,22 +338,56 @@ export function CreativePDF({ data, language = 'es' }: CreativePDFProps) {
             </View>
           )}
 
-          {/* Projects */}
-          {data.projects && data.projects.length > 0 && (
+          {/* Education */}
+          {data.education.length > 0 && (
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{t.projects}</Text>
-              {data.projects.map((project, index) => (
-                <View key={index} style={styles.projectBox}>
-                  <Text style={styles.projectName}>{project.name}</Text>
-                  <Text style={styles.description}>{project.description}</Text>
-                  <View style={styles.projectTechRow}>
-                    {project.technologies.map((tech, i) => (
-                      <Text key={i} style={styles.techPill}>{tech}</Text>
-                    ))}
+              <Text style={styles.sectionTitle}>{t.education}</Text>
+              <View style={styles.educationGrid}>
+                {data.education.map((edu, index) => (
+                  <View key={index} style={styles.educationBox}>
+                    <Text style={styles.degree}>{edu.degree}</Text>
+                    <Text style={styles.institution}>{edu.institution} • {edu.field}</Text>
+                    <Text style={styles.educationDate}>
+                      {edu.startDate} - {edu.current ? t.present : edu.endDate}
+                      {edu.gpa && ` • ${t.gpa}: ${edu.gpa}`}
+                    </Text>
                   </View>
-                  {project.link && <Text style={styles.projectLink}>{project.link}</Text>}
-                </View>
-              ))}
+                ))}
+              </View>
+            </View>
+          )}
+
+          {/* Experience */}
+          {data.experience.length > 0 && (
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>{t.experience}</Text>
+              <View style={styles.experienceTimeline}>
+                {data.experience.map((exp, index) => (
+                  <View key={index} style={styles.experienceItem}>
+                    <View style={styles.experienceBox}>
+                      <Text style={styles.jobTitle}>{exp.position}</Text>
+                      <Text style={styles.company}>{exp.company} • {exp.location}</Text>
+                      <Text style={styles.dateBox}>
+                        {exp.startDate} - {exp.current ? t.present : exp.endDate}
+                      </Text>
+                      {exp.description.split('\n').map((line, lineIndex) => {
+                        const trimmedLine = line.trim();
+                        if (!trimmedLine) return null;
+
+                        if (trimmedLine.startsWith('•')) {
+                          return <Text key={lineIndex} style={styles.bulletItem}>{trimmedLine}</Text>;
+                        }
+
+                        if (trimmedLine.endsWith(':')) {
+                          return <Text key={lineIndex} style={styles.summaryBulletHeader}>{trimmedLine}</Text>;
+                        }
+
+                        return <Text key={lineIndex} style={styles.description}>{trimmedLine}</Text>;
+                      })}
+                    </View>
+                  </View>
+                ))}
+              </View>
             </View>
           )}
 

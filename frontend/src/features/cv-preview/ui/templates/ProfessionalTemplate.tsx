@@ -157,41 +157,27 @@ export function ProfessionalTemplate({ data, language = 'es' }: ProfessionalTemp
             </div>
           )}
 
-          {/* Experience */}
-          {data.experience.length > 0 && (
+          {/* Projects */}
+          {data.projects && data.projects.length > 0 && (
             <div className="mb-6">
               <h2 className="text-xl font-display font-bold text-primary mb-3 pb-2 border-b-2 border-primary">
-                {t.experience.toUpperCase()}
+                {t.projects.toUpperCase()}
               </h2>
               <div className="space-y-4">
-                {data.experience.map((exp) => (
-                  <div key={exp.id}>
-                    <h3 className="font-bold text-foreground">{exp.position}</h3>
-                    <div className="text-sm text-primary font-medium">
-                      {exp.company} • {exp.location}
+                {data.projects.map((project) => (
+                  <div key={project.id}>
+                    <h3 className="font-bold text-foreground">{project.name}</h3>
+                    <p className="text-foreground text-sm leading-relaxed mb-2">
+                      {project.description}
+                    </p>
+                    <div className="text-sm text-muted-foreground">
+                      {project.technologies.join(' • ')}
                     </div>
-                    <div className="text-sm text-muted-foreground mb-2">
-                      {exp.startDate} - {exp.current ? t.present : exp.endDate}
-                    </div>
-                    <div className="text-foreground leading-relaxed text-sm">
-                      {exp.description.split('\n').map((line, index) => {
-                        const trimmedLine = line.trim();
-                        if (!trimmedLine) return null;
-
-                        // Bullet items
-                        if (trimmedLine.startsWith('•')) {
-                          return <p key={index} className="ml-4 mb-1">{trimmedLine}</p>;
-                        }
-
-                        // Bullet header (ends with ":")
-                        if (trimmedLine.endsWith(':')) {
-                          return <p key={index} className="font-semibold mt-2 mb-1">{trimmedLine}</p>;
-                        }
-
-                        // Regular text
-                        return <p key={index} className="mb-1">{trimmedLine}</p>;
-                      })}
-                    </div>
+                    {project.link && (
+                      <a href={project.link} className="text-primary text-sm hover:underline">
+                        {project.link}
+                      </a>
+                    )}
                   </div>
                 ))}
               </div>
@@ -221,27 +207,38 @@ export function ProfessionalTemplate({ data, language = 'es' }: ProfessionalTemp
             </div>
           )}
 
-          {/* Projects */}
-          {data.projects && data.projects.length > 0 && (
-            <div>
+          {/* Experience */}
+          {data.experience.length > 0 && (
+            <div className="mb-6">
               <h2 className="text-xl font-display font-bold text-primary mb-3 pb-2 border-b-2 border-primary">
-                {t.projects.toUpperCase()}
+                {t.experience.toUpperCase()}
               </h2>
               <div className="space-y-4">
-                {data.projects.map((project) => (
-                  <div key={project.id}>
-                    <h3 className="font-bold text-foreground">{project.name}</h3>
-                    <p className="text-foreground text-sm leading-relaxed mb-2">
-                      {project.description}
-                    </p>
-                    <div className="text-sm text-muted-foreground">
-                      {project.technologies.join(' • ')}
+                {data.experience.map((exp) => (
+                  <div key={exp.id}>
+                    <h3 className="font-bold text-foreground">{exp.position}</h3>
+                    <div className="text-sm text-primary font-medium">
+                      {exp.company} • {exp.location}
                     </div>
-                    {project.link && (
-                      <a href={project.link} className="text-primary text-sm hover:underline">
-                        {project.link}
-                      </a>
-                    )}
+                    <div className="text-sm text-muted-foreground mb-2">
+                      {exp.startDate} - {exp.current ? t.present : exp.endDate}
+                    </div>
+                    <div className="text-foreground leading-relaxed text-sm">
+                      {exp.description.split('\n').map((line, index) => {
+                        const trimmedLine = line.trim();
+                        if (!trimmedLine) return null;
+
+                        if (trimmedLine.startsWith('•')) {
+                          return <p key={index} className="ml-4 mb-1">{trimmedLine}</p>;
+                        }
+
+                        if (trimmedLine.endsWith(':')) {
+                          return <p key={index} className="font-semibold mt-2 mb-1">{trimmedLine}</p>;
+                        }
+
+                        return <p key={index} className="mb-1">{trimmedLine}</p>;
+                      })}
+                    </div>
                   </div>
                 ))}
               </div>

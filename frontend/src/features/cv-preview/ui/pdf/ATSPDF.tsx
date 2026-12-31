@@ -151,49 +151,16 @@ export function ATSPDF({ data, language = 'es' }: ATSPDFProps) {
           </View>
         )}
 
-        {/* Experience */}
-        {data.experience.length > 0 && (
+        {/* Projects */}
+        {data.projects && data.projects.length > 0 && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t.experience}</Text>
-            {data.experience.map((exp, index) => (
+            <Text style={styles.sectionTitle}>{t.projects}</Text>
+            {data.projects.map((project, index) => (
               <View key={index} style={styles.subsection}>
-                <Text style={[styles.text, styles.bold]}>{exp.position}</Text>
-                <Text style={styles.text}>
-                  {exp.company}, {exp.location} | {exp.startDate} - {exp.current ? t.present : exp.endDate}
-                </Text>
-                {exp.description.split('\n').map((line, lineIndex) => {
-                  const trimmedLine = line.trim();
-                  if (!trimmedLine) return null;
-
-                  // Bullet items
-                  if (trimmedLine.startsWith('•')) {
-                    return <Text key={lineIndex} style={styles.bulletItem}>{trimmedLine}</Text>;
-                  }
-
-                  // Bullet header (ends with ":")
-                  if (trimmedLine.endsWith(':')) {
-                    return <Text key={lineIndex} style={styles.summaryBulletHeader}>{trimmedLine}</Text>;
-                  }
-
-                  // Regular text
-                  return <Text key={lineIndex} style={styles.text}>{trimmedLine}</Text>;
-                })}
-              </View>
-            ))}
-          </View>
-        )}
-
-        {/* Education */}
-        {data.education.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t.education}</Text>
-            {data.education.map((edu, index) => (
-              <View key={index} style={styles.subsection}>
-                <Text style={[styles.text, styles.bold]}>{edu.degree} in {edu.field}</Text>
-                <Text style={styles.text}>
-                  {edu.institution} | {edu.startDate} - {edu.current ? t.present : edu.endDate}
-                  {edu.gpa && ` | ${t.gpa}: ${edu.gpa}`}
-                </Text>
+                <Text style={[styles.text, styles.bold]}>{project.name}</Text>
+                <Text style={styles.text}>{project.description}</Text>
+                <Text style={styles.text}>Technologies: {project.technologies.join(', ')}</Text>
+                {project.link && <Text style={styles.text}>{project.link}</Text>}
               </View>
             ))}
           </View>
@@ -215,16 +182,46 @@ export function ATSPDF({ data, language = 'es' }: ATSPDFProps) {
           </View>
         )}
 
-        {/* Projects */}
-        {data.projects && data.projects.length > 0 && (
+        {/* Education */}
+        {data.education.length > 0 && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t.projects}</Text>
-            {data.projects.map((project, index) => (
+            <Text style={styles.sectionTitle}>{t.education}</Text>
+            {data.education.map((edu, index) => (
               <View key={index} style={styles.subsection}>
-                <Text style={[styles.text, styles.bold]}>{project.name}</Text>
-                <Text style={styles.text}>{project.description}</Text>
-                <Text style={styles.text}>Technologies: {project.technologies.join(', ')}</Text>
-                {project.link && <Text style={styles.text}>{project.link}</Text>}
+                <Text style={[styles.text, styles.bold]}>{edu.degree} in {edu.field}</Text>
+                <Text style={styles.text}>
+                  {edu.institution} | {edu.startDate} - {edu.current ? t.present : edu.endDate}
+                  {edu.gpa && ` | ${t.gpa}: ${edu.gpa}`}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
+
+        {/* Experience */}
+        {data.experience.length > 0 && (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>{t.experience}</Text>
+            {data.experience.map((exp, index) => (
+              <View key={index} style={styles.subsection}>
+                <Text style={[styles.text, styles.bold]}>{exp.position}</Text>
+                <Text style={styles.text}>
+                  {exp.company}, {exp.location} | {exp.startDate} - {exp.current ? t.present : exp.endDate}
+                </Text>
+                {exp.description.split('\n').map((line, lineIndex) => {
+                  const trimmedLine = line.trim();
+                  if (!trimmedLine) return null;
+
+                  if (trimmedLine.startsWith('•')) {
+                    return <Text key={lineIndex} style={styles.bulletItem}>{trimmedLine}</Text>;
+                  }
+
+                  if (trimmedLine.endsWith(':')) {
+                    return <Text key={lineIndex} style={styles.summaryBulletHeader}>{trimmedLine}</Text>;
+                  }
+
+                  return <Text key={lineIndex} style={styles.text}>{trimmedLine}</Text>;
+                })}
               </View>
             ))}
           </View>

@@ -105,71 +105,32 @@ export function CreativeTemplate({ data, language = 'es' }: CreativeTemplateProp
           </div>
         )}
 
-        {/* Experience with Timeline */}
-        {data.experience.length > 0 && (
+        {/* Projects */}
+        {data.projects && data.projects.length > 0 && (
           <div className="mb-8">
             <h2 className="text-2xl font-display font-bold text-primary mb-6">
-              {t.experience}
-            </h2>
-            <div className="space-y-6 border-l-2 border-primary/30 pl-6">
-              {data.experience.map((exp) => (
-                <div key={exp.id} className="relative">
-                  <div className="absolute -left-8 w-4 h-4 bg-primary rounded-full border-4 border-background" />
-                  <div className="bg-muted/50 p-4 rounded-lg">
-                    <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-bold text-lg text-foreground">{exp.position}</h3>
-                      <span className="text-sm text-muted-foreground bg-background px-2 py-1 rounded">
-                        {exp.startDate} - {exp.current ? t.present : exp.endDate}
-                      </span>
-                    </div>
-                    <p className="text-primary font-semibold mb-2">
-                      {exp.company} • {exp.location}
-                    </p>
-                    <div className="text-foreground leading-relaxed">
-                      {exp.description.split('\n').map((line, index) => {
-                        const trimmedLine = line.trim();
-                        if (!trimmedLine) return null;
-
-                        // Bullet items
-                        if (trimmedLine.startsWith('•')) {
-                          return <p key={index} className="ml-4 mb-1">{trimmedLine}</p>;
-                        }
-
-                        // Bullet header (ends with ":")
-                        if (trimmedLine.endsWith(':')) {
-                          return <p key={index} className="font-semibold mt-2 mb-1">{trimmedLine}</p>;
-                        }
-
-                        // Regular text
-                        return <p key={index} className="mb-1">{trimmedLine}</p>;
-                      })}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Education */}
-        {data.education.length > 0 && (
-          <div className="mb-8">
-            <h2 className="text-2xl font-display font-bold text-primary mb-6">
-              {t.education}
+              {t.projects}
             </h2>
             <div className="grid gap-4">
-              {data.education.map((edu) => (
-                <div key={edu.id} className="bg-muted/50 p-4 rounded-lg">
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="font-bold text-lg text-foreground">{edu.degree}</h3>
-                    <span className="text-sm text-muted-foreground">
-                      {edu.startDate} - {edu.current ? t.present : edu.endDate}
-                    </span>
+              {data.projects.map((project) => (
+                <div key={project.id} className="bg-muted/50 p-4 rounded-lg border-l-4 border-primary">
+                  <h3 className="font-bold text-lg text-foreground mb-2">{project.name}</h3>
+                  <p className="text-foreground leading-relaxed mb-3">{project.description}</p>
+                  <div className="flex flex-wrap gap-2 mb-2">
+                    {project.technologies.map((tech, index) => (
+                      <span
+                        key={index}
+                        className="px-2 py-1 bg-primary/10 text-primary rounded text-sm font-medium"
+                      >
+                        {tech}
+                      </span>
+                    ))}
                   </div>
-                  <p className="text-primary font-medium">
-                    {edu.institution} • {edu.field}
-                  </p>
-                  {edu.gpa && <p className="text-sm text-muted-foreground mt-1">{t.gpa}: {edu.gpa}</p>}
+                  {project.link && (
+                    <a href={project.link} className="text-primary hover:underline text-sm">
+                      {project.link}
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
@@ -214,32 +175,68 @@ export function CreativeTemplate({ data, language = 'es' }: CreativeTemplateProp
           </div>
         )}
 
-        {/* Projects */}
-        {data.projects && data.projects.length > 0 && (
+        {/* Education */}
+        {data.education.length > 0 && (
           <div className="mb-8">
             <h2 className="text-2xl font-display font-bold text-primary mb-6">
-              {t.projects}
+              {t.education}
             </h2>
             <div className="grid gap-4">
-              {data.projects.map((project) => (
-                <div key={project.id} className="bg-muted/50 p-4 rounded-lg border-l-4 border-primary">
-                  <h3 className="font-bold text-lg text-foreground mb-2">{project.name}</h3>
-                  <p className="text-foreground leading-relaxed mb-3">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-2">
-                    {project.technologies.map((tech, index) => (
-                      <span
-                        key={index}
-                        className="px-2 py-1 bg-primary/10 text-primary rounded text-sm font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+              {data.education.map((edu) => (
+                <div key={edu.id} className="bg-muted/50 p-4 rounded-lg">
+                  <div className="flex justify-between items-start mb-2">
+                    <h3 className="font-bold text-lg text-foreground">{edu.degree}</h3>
+                    <span className="text-sm text-muted-foreground">
+                      {edu.startDate} - {edu.current ? t.present : edu.endDate}
+                    </span>
                   </div>
-                  {project.link && (
-                    <a href={project.link} className="text-primary hover:underline text-sm">
-                      {project.link}
-                    </a>
-                  )}
+                  <p className="text-primary font-medium">
+                    {edu.institution} • {edu.field}
+                  </p>
+                  {edu.gpa && <p className="text-sm text-muted-foreground mt-1">{t.gpa}: {edu.gpa}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Experience with Timeline */}
+        {data.experience.length > 0 && (
+          <div className="mb-8">
+            <h2 className="text-2xl font-display font-bold text-primary mb-6">
+              {t.experience}
+            </h2>
+            <div className="space-y-6 border-l-2 border-primary/30 pl-6">
+              {data.experience.map((exp) => (
+                <div key={exp.id} className="relative">
+                  <div className="absolute -left-8 w-4 h-4 bg-primary rounded-full border-4 border-background" />
+                  <div className="bg-muted/50 p-4 rounded-lg">
+                    <div className="flex justify-between items-start mb-2">
+                      <h3 className="font-bold text-lg text-foreground">{exp.position}</h3>
+                      <span className="text-sm text-muted-foreground bg-background px-2 py-1 rounded">
+                        {exp.startDate} - {exp.current ? t.present : exp.endDate}
+                      </span>
+                    </div>
+                    <p className="text-primary font-semibold mb-2">
+                      {exp.company} • {exp.location}
+                    </p>
+                    <div className="text-foreground leading-relaxed">
+                      {exp.description.split('\n').map((line, index) => {
+                        const trimmedLine = line.trim();
+                        if (!trimmedLine) return null;
+
+                        if (trimmedLine.startsWith('•')) {
+                          return <p key={index} className="ml-4 mb-1">{trimmedLine}</p>;
+                        }
+
+                        if (trimmedLine.endsWith(':')) {
+                          return <p key={index} className="font-semibold mt-2 mb-1">{trimmedLine}</p>;
+                        }
+
+                        return <p key={index} className="mb-1">{trimmedLine}</p>;
+                      })}
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>

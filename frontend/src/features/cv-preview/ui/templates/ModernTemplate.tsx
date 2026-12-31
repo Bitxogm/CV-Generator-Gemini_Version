@@ -102,68 +102,32 @@ export function ModernTemplate({ data, language = 'es' }: ModernTemplateProps) {
         </div>
       )}
 
-      {/* Experience */}
-      {data.experience.length > 0 && (
+      {/* Projects */}
+      {data.projects && data.projects.length > 0 && (
         <div className="mb-6">
           <h2 className="text-2xl font-display font-semibold text-primary mb-3">
-            {t.experience}
+            {t.projects}
           </h2>
           <div className="space-y-4">
-            {data.experience.map((exp) => (
-              <div key={exp.id}>
-                <div className="flex justify-between items-start mb-1">
-                  <h3 className="font-semibold text-lg text-foreground">{exp.position}</h3>
-                  <span className="text-sm text-muted-foreground">
-                    {exp.startDate} - {exp.current ? t.present : exp.endDate}
-                  </span>
+            {data.projects.map((project) => (
+              <div key={project.id}>
+                <h3 className="font-semibold text-lg text-foreground mb-1">{project.name}</h3>
+                <p className="text-foreground leading-relaxed mb-2">{project.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.technologies.map((tech, index) => (
+                    <span
+                      key={index}
+                      className="px-2 py-0.5 bg-muted text-muted-foreground rounded text-xs"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
-                <p className="text-primary font-medium mb-2">
-                  {exp.company} • {exp.location}
-                </p>
-                <div className="text-foreground leading-relaxed">
-                  {exp.description.split('\n').map((line, index) => {
-                    const trimmedLine = line.trim();
-                    if (!trimmedLine) return null;
-
-                    // Bullet items
-                    if (trimmedLine.startsWith('•')) {
-                      return <p key={index} className="ml-4 mb-1">{trimmedLine}</p>;
-                    }
-
-                    // Bullet header (ends with ":")
-                    if (trimmedLine.endsWith(':')) {
-                      return <p key={index} className="font-semibold mt-2 mb-1">{trimmedLine}</p>;
-                    }
-
-                    // Regular text
-                    return <p key={index} className="mb-1">{trimmedLine}</p>;
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Education */}
-      {data.education.length > 0 && (
-        <div className="mb-6">
-          <h2 className="text-2xl font-display font-semibold text-primary mb-3">
-            {t.education}
-          </h2>
-          <div className="space-y-4">
-            {data.education.map((edu) => (
-              <div key={edu.id}>
-                <div className="flex justify-between items-start mb-1">
-                  <h3 className="font-semibold text-lg text-foreground">{edu.degree}</h3>
-                  <span className="text-sm text-muted-foreground">
-                    {edu.startDate} - {edu.current ? t.present : edu.endDate}
-                  </span>
-                </div>
-                <p className="text-primary font-medium">
-                  {edu.institution} • {edu.field}
-                </p>
-                {edu.gpa && <p className="text-sm text-muted-foreground">{t.gpa}: {edu.gpa}</p>}
+                {project.link && (
+                  <a href={project.link} className="text-primary text-sm hover:underline mt-1 inline-block">
+                    {project.link}
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -208,32 +172,65 @@ export function ModernTemplate({ data, language = 'es' }: ModernTemplateProps) {
         </div>
       )}
 
-      {/* Projects */}
-      {data.projects && data.projects.length > 0 && (
+      {/* Education */}
+      {data.education.length > 0 && (
         <div className="mb-6">
           <h2 className="text-2xl font-display font-semibold text-primary mb-3">
-            {t.projects}
+            {t.education}
           </h2>
           <div className="space-y-4">
-            {data.projects.map((project) => (
-              <div key={project.id}>
-                <h3 className="font-semibold text-lg text-foreground mb-1">{project.name}</h3>
-                <p className="text-foreground leading-relaxed mb-2">{project.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech, index) => (
-                    <span
-                      key={index}
-                      className="px-2 py-0.5 bg-muted text-muted-foreground rounded text-xs"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+            {data.education.map((edu) => (
+              <div key={edu.id}>
+                <div className="flex justify-between items-start mb-1">
+                  <h3 className="font-semibold text-lg text-foreground">{edu.degree}</h3>
+                  <span className="text-sm text-muted-foreground">
+                    {edu.startDate} - {edu.current ? t.present : edu.endDate}
+                  </span>
                 </div>
-                {project.link && (
-                  <a href={project.link} className="text-primary text-sm hover:underline mt-1 inline-block">
-                    {project.link}
-                  </a>
-                )}
+                <p className="text-primary font-medium">
+                  {edu.institution} • {edu.field}
+                </p>
+                {edu.gpa && <p className="text-sm text-muted-foreground">{t.gpa}: {edu.gpa}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Experience */}
+      {data.experience.length > 0 && (
+        <div className="mb-6">
+          <h2 className="text-2xl font-display font-semibold text-primary mb-3">
+            {t.experience}
+          </h2>
+          <div className="space-y-4">
+            {data.experience.map((exp) => (
+              <div key={exp.id}>
+                <div className="flex justify-between items-start mb-1">
+                  <h3 className="font-semibold text-lg text-foreground">{exp.position}</h3>
+                  <span className="text-sm text-muted-foreground">
+                    {exp.startDate} - {exp.current ? t.present : exp.endDate}
+                  </span>
+                </div>
+                <p className="text-primary font-medium mb-2">
+                  {exp.company} • {exp.location}
+                </p>
+                <div className="text-foreground leading-relaxed">
+                  {exp.description.split('\n').map((line, index) => {
+                    const trimmedLine = line.trim();
+                    if (!trimmedLine) return null;
+
+                    if (trimmedLine.startsWith('•')) {
+                      return <p key={index} className="ml-4 mb-1">{trimmedLine}</p>;
+                    }
+
+                    if (trimmedLine.endsWith(':')) {
+                      return <p key={index} className="font-semibold mt-2 mb-1">{trimmedLine}</p>;
+                    }
+
+                    return <p key={index} className="mb-1">{trimmedLine}</p>;
+                  })}
+                </div>
               </div>
             ))}
           </div>

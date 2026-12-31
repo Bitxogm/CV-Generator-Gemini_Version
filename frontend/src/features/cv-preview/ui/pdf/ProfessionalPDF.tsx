@@ -263,34 +263,16 @@ export function ProfessionalPDF({ data, language = 'es' }: ProfessionalPDFProps)
             </View>
           )}
 
-          {/* Experience */}
-          {data.experience.length > 0 && (
+          {/* Projects */}
+          {data.projects && data.projects.length > 0 && (
             <View style={styles.mainSection}>
-              <Text style={styles.mainTitle}>{t.experience}</Text>
-              {data.experience.map((exp, index) => (
-                <View key={index} style={styles.experienceItem}>
-                  <Text style={styles.jobTitle}>{exp.position}</Text>
-                  <Text style={styles.company}>{exp.company} • {exp.location}</Text>
-                  <Text style={styles.dateLocation}>
-                    {exp.startDate} - {exp.current ? t.present : exp.endDate}
-                  </Text>
-                  {exp.description.split('\n').map((line, lineIndex) => {
-                    const trimmedLine = line.trim();
-                    if (!trimmedLine) return null;
-
-                    // Bullet items
-                    if (trimmedLine.startsWith('•')) {
-                      return <Text key={lineIndex} style={styles.bulletItem}>{trimmedLine}</Text>;
-                    }
-
-                    // Bullet header (ends with ":")
-                    if (trimmedLine.endsWith(':')) {
-                      return <Text key={lineIndex} style={styles.summaryBulletHeader}>{trimmedLine}</Text>;
-                    }
-
-                    // Regular text
-                    return <Text key={lineIndex} style={styles.description}>{trimmedLine}</Text>;
-                  })}
+              <Text style={styles.mainTitle}>{t.projects}</Text>
+              {data.projects.map((project, index) => (
+                <View key={index} style={styles.projectItem}>
+                  <Text style={styles.projectName}>{project.name}</Text>
+                  <Text style={styles.description}>{project.description}</Text>
+                  <Text style={styles.techStack}>{project.technologies.join(' • ')}</Text>
+                  {project.link && <Text style={styles.techStack}>{project.link}</Text>}
                 </View>
               ))}
             </View>
@@ -313,16 +295,31 @@ export function ProfessionalPDF({ data, language = 'es' }: ProfessionalPDFProps)
             </View>
           )}
 
-          {/* Projects */}
-          {data.projects && data.projects.length > 0 && (
+          {/* Experience */}
+          {data.experience.length > 0 && (
             <View style={styles.mainSection}>
-              <Text style={styles.mainTitle}>{t.projects}</Text>
-              {data.projects.map((project, index) => (
-                <View key={index} style={styles.projectItem}>
-                  <Text style={styles.projectName}>{project.name}</Text>
-                  <Text style={styles.description}>{project.description}</Text>
-                  <Text style={styles.techStack}>{project.technologies.join(' • ')}</Text>
-                  {project.link && <Text style={styles.techStack}>{project.link}</Text>}
+              <Text style={styles.mainTitle}>{t.experience}</Text>
+              {data.experience.map((exp, index) => (
+                <View key={index} style={styles.experienceItem}>
+                  <Text style={styles.jobTitle}>{exp.position}</Text>
+                  <Text style={styles.company}>{exp.company} • {exp.location}</Text>
+                  <Text style={styles.dateLocation}>
+                    {exp.startDate} - {exp.current ? t.present : exp.endDate}
+                  </Text>
+                  {exp.description.split('\n').map((line, lineIndex) => {
+                    const trimmedLine = line.trim();
+                    if (!trimmedLine) return null;
+
+                    if (trimmedLine.startsWith('•')) {
+                      return <Text key={lineIndex} style={styles.bulletItem}>{trimmedLine}</Text>;
+                    }
+
+                    if (trimmedLine.endsWith(':')) {
+                      return <Text key={lineIndex} style={styles.summaryBulletHeader}>{trimmedLine}</Text>;
+                    }
+
+                    return <Text key={lineIndex} style={styles.description}>{trimmedLine}</Text>;
+                  })}
                 </View>
               ))}
             </View>
